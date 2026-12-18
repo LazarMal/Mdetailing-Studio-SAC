@@ -1,0 +1,79 @@
+/* Motion study 01 — isolated to the vehicle detail page. */
+.liquid-detail{--detail-gap:clamp(22px,4vw,76px);--detail-line:#d3d3d5;overflow:clip}
+.liquid-opening{position:relative;height:155vh;height:155svh}
+.liquid-hero{height:100vh;height:100svh;min-height:600px;position:sticky;top:0;display:grid;grid-template-columns:45% 55%;align-items:center;padding:105px var(--pad) 54px;isolation:isolate}
+.liquid-hero-copy{position:relative;z-index:3;max-width:100%;transform:translate3d(0,var(--copy-drift,0px),0)}
+.liquid-back{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:#5c5c60;margin-bottom:34px;min-height:44px}
+.liquid-back:before{content:'';width:8px;height:8px;border-bottom:1.5px solid;border-left:1.5px solid;transform:rotate(45deg)}
+.liquid-back:hover{text-decoration:underline;text-underline-offset:4px}
+.liquid-hero h1{font-size:clamp(66px,8.55vw,155px);line-height:.89;letter-spacing:-.075em;margin:0 0 26px;font-weight:500}
+.liquid-hero h1 span{display:block}
+.liquid-hero-copy>p{max-width:340px;font-size:clamp(16px,1.45vw,23px);letter-spacing:-.025em;color:#55575a;margin-bottom:25px}
+.liquid-hero-copy .pill{min-height:48px}
+.liquid-visual{position:relative;height:min(66vh,640px);height:min(66svh,640px);min-height:410px;perspective:1200px;isolation:isolate}
+.liquid-plane{position:absolute;left:var(--left);top:var(--top);width:var(--w);height:var(--h);z-index:var(--z);transform:translate3d(var(--dx,0px),var(--dy,0px),0) rotate(var(--rot));transform-origin:center}
+.liquid-detail.motion-ready.is-visible .liquid-plane{will-change:transform}
+.liquid-plane:nth-child(1){--left:25%;--top:8%;--w:50%;--h:82%;--z:3;--rot:-5deg}
+.liquid-plane:nth-child(2){--left:0%;--top:44%;--w:34%;--h:49%;--z:4;--rot:8deg}
+.liquid-plane:nth-child(3){--left:67%;--top:0%;--w:29%;--h:46%;--z:2;--rot:10deg}
+.liquid-plane:nth-child(4){--left:71%;--top:53%;--w:29%;--h:40%;--z:1;--rot:-8deg}
+.liquid-plane-inner{height:100%;width:100%;overflow:hidden;border-radius:clamp(6px,.7vw,12px);background:var(--accent,#232e36);box-shadow:0 16px 42px #17191b24;transform:translate3d(0,0,0)}
+.liquid-plane img,.liquid-service-image img{width:100%;height:100%;object-fit:cover;display:block}
+.liquid-plane:nth-child(1) img{object-position:48% 50%}
+.liquid-plane:nth-child(2) img{object-position:46% 50%}
+.liquid-photo-credit{position:absolute;right:0;bottom:-22px;font-size:11px;color:#66686b}
+.liquid-scroll{position:absolute;bottom:24px;left:var(--pad);display:flex;align-items:center;gap:10px;color:#555;font-size:13px;min-height:35px}
+.liquid-scroll:after{content:'';width:8px;height:8px;transform:rotate(45deg);border-right:1px solid;border-bottom:1px solid}
+.liquid-section{scroll-margin-top:90px;padding:clamp(65px,9vw,142px) var(--pad);background:#eeeff0;position:relative;z-index:2}
+.liquid-section-heading{display:grid;grid-template-columns:55% 1fr;gap:var(--detail-gap);align-items:end;margin-bottom:clamp(30px,5vw,70px)}
+.liquid-section-heading h2{font-size:clamp(46px,6.5vw,105px);line-height:.94;letter-spacing:-.07em;max-width:750px}
+.liquid-section-heading p{font-size:clamp(17px,1.55vw,23px);max-width:380px;color:#56575a}
+.liquid-treatments{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--detail-gap);align-items:center}
+.liquid-service-visual{position:relative;aspect-ratio:1.12;border-radius:12px;isolation:isolate;overflow:hidden;background:#24282d}
+.liquid-service-image{position:absolute;inset:0;opacity:0;transform:scale(1.07) translateX(2%);transition:opacity .55s ease,transform .9s cubic-bezier(.2,.75,.2,1);pointer-events:none}
+.liquid-service-image.is-active{opacity:1;transform:scale(1) translateX(0);z-index:1}
+.liquid-treatment-list{border-top:1px solid var(--detail-line)}
+.liquid-treatment{font:inherit;text-align:left;color:var(--ink);width:100%;background:transparent;border:0;border-bottom:1px solid var(--detail-line);padding:clamp(18px,2.4vw,36px) 35px clamp(18px,2.4vw,36px) 0;position:relative;display:block;transition:padding-left .45s cubic-bezier(.2,.75,.2,1)}
+.liquid-treatment strong{display:block;font-size:clamp(25px,3vw,47px);line-height:1;letter-spacing:-.06em;font-weight:500}
+.liquid-treatment .liquid-desc{display:block;margin-top:9px;font-size:clamp(14px,1.2vw,18px);line-height:1.42;color:#626468;max-width:500px}
+.liquid-treatment:after{content:'';position:absolute;right:7px;top:30px;width:11px;height:11px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);opacity:.4;transition:transform .35s,opacity .35s}
+.liquid-treatment[aria-pressed=true]{padding-left:14px}
+.liquid-treatment[aria-pressed=true]:before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--ink)}
+.liquid-treatment[aria-pressed=true]:after{transform:rotate(0deg);opacity:1}
+.liquid-price{display:flex;flex-wrap:wrap;gap:15px;align-items:center;margin-top:clamp(35px,5vw,70px)}
+.liquid-price .pill{min-height:48px}
+.liquid-price>a:not(.pill){font-size:15px;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.liquid-detail .detail-arrow{display:inline-block;width:12px;height:12px;position:relative;flex:none}
+.liquid-detail .detail-arrow:before{content:'';position:absolute;right:0;top:0;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}
+.liquid-detail .detail-arrow:after{content:'';position:absolute;height:1.5px;width:14px;background:currentColor;left:0;top:5px;transform:rotate(-45deg)}
+.liquid-detail.motion-ready .liquid-plane-inner{animation:detail-enter .94s cubic-bezier(.17,.72,.24,1) both;animation-delay:calc(var(--n) * 95ms)}
+.liquid-detail.motion-ready .liquid-hero-copy{animation:detail-copy .7s cubic-bezier(.2,.75,.2,1) both}
+@keyframes detail-enter{from{opacity:0;transform:translate3d(0,42px,0) scale(.91)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes detail-copy{from{opacity:.15;translate:0 13px}to{opacity:1;translate:0 0}}
+@media(max-width:760px),(pointer:coarse) and (max-width:1024px){
+ .liquid-opening{height:auto}
+ .liquid-hero{position:relative;height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:90px var(--pad) 37px;gap:25px}
+ .liquid-hero-copy{transform:none}
+ .liquid-back{margin-bottom:14px}
+ .liquid-hero h1{font-size:clamp(49px,13.8vw,84px);margin-bottom:18px}
+ .liquid-hero-copy>p{font-size:17px;margin-bottom:19px;max-width:360px}
+ .liquid-visual{height:clamp(270px,86vw,490px);min-height:0;perspective:none; margin:0 4px 18px}
+ .liquid-plane:nth-child(1){--left:23%;--top:4%;--w:54%;--h:83%;--rot:-4deg}
+ .liquid-plane:nth-child(2){--left:1%;--top:44%;--w:34%;--h:50%;--rot:7deg}
+ .liquid-plane:nth-child(3){--left:67%;--top:0%;--w:31%;--h:43%;--rot:8deg}
+ .liquid-plane:nth-child(4){--left:70%;--top:56%;--w:30%;--h:37%;--rot:-6deg}
+ .liquid-plane-inner{border-radius:7px;box-shadow:0 8px 18px #17191b26}
+ .liquid-photo-credit{bottom:-16px;font-size:10px}
+ .liquid-scroll{display:none}
+ .liquid-section{padding:52px var(--pad) 60px}
+ .liquid-section-heading{grid-template-columns:1fr;gap:18px;margin-bottom:30px}
+ .liquid-section-heading h2{font-size:clamp(43px,10.8vw,68px)}
+ .liquid-treatments{grid-template-columns:1fr;gap:22px}
+ .liquid-service-visual{aspect-ratio:1.18}
+ .liquid-treatment{padding-top:20px;padding-bottom:20px}
+ .liquid-treatment strong{font-size:clamp(25px,7vw,40px)}
+ .liquid-treatment:after{top:25px}
+}
+@media(max-width:350px){.liquid-hero h1{font-size:46px}.liquid-visual{height:260px}.liquid-hero-copy>p{font-size:16px}}
+@media(min-width:761px) and (pointer:fine) and (max-height:700px){.liquid-opening{height:150vh}.liquid-hero{min-height:0;padding-top:84px;padding-bottom:30px}.liquid-visual{min-height:0;height:61vh}.liquid-hero h1{font-size:clamp(62px,7vw,115px)}.liquid-back{margin-bottom:12px}.liquid-scroll{bottom:9px}}
+@media(prefers-reduced-motion:reduce){.liquid-opening{height:auto}.liquid-hero{position:relative}.liquid-plane,.liquid-hero-copy{transform:none!important;will-change:auto}.liquid-plane-inner,.liquid-hero-copy{animation:none!important}.liquid-service-image,.liquid-treatment,.liquid-treatment:after{transition:none!important}}
