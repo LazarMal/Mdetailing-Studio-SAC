@@ -77,3 +77,28 @@
 @media(max-width:350px){.liquid-hero h1{font-size:46px}.liquid-visual{height:260px}.liquid-hero-copy>p{font-size:16px}}
 @media(min-width:761px) and (pointer:fine) and (max-height:700px){.liquid-opening{height:150vh}.liquid-hero{min-height:0;padding-top:84px;padding-bottom:30px}.liquid-visual{min-height:0;height:61vh}.liquid-hero h1{font-size:clamp(62px,7vw,115px)}.liquid-back{margin-bottom:12px}.liquid-scroll{bottom:9px}}
 @media(prefers-reduced-motion:reduce){.liquid-opening{height:auto}.liquid-hero{position:relative}.liquid-plane,.liquid-hero-copy{transform:none!important;will-change:auto}.liquid-plane-inner,.liquid-hero-copy{animation:none!important}.liquid-service-image,.liquid-treatment,.liquid-treatment:after{transition:none!important}}
+
+/* Study 02: a continuous spatial sequence, not a small parallax offset. */
+@media(prefers-reduced-motion:no-preference){
+.liquid-opening{height:360svh}
+.liquid-hero{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;display:block;padding:0;isolation:isolate}
+.liquid-hero-copy{position:absolute;left:var(--pad);top:50%;width:43%;transform:translate3d(var(--text-x,0px),-50%,0);opacity:var(--text-alpha,1);pointer-events:var(--text-events,auto)}
+.liquid-visual{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;perspective:1000px;z-index:1;pointer-events:none}
+.liquid-plane,.liquid-plane:nth-child(n){left:50%;top:50%;width:var(--card-w,24vw);height:var(--card-h,32vh);z-index:var(--depth,1);transform:translate3d(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px)),0) rotate(var(--rot,0deg)) rotateY(var(--ry,0deg)) scale(var(--scale,1));opacity:var(--alpha,1)}
+.liquid-plane-inner{border-radius:var(--radius,10px);box-shadow:0 12px 36px #17191b22}
+.liquid-photo-credit{bottom:18px;right:var(--pad);z-index:20;background:#f2f2f2c9;padding:5px 9px;border-radius:20px}
+.liquid-scroll{z-index:5}
+.liquid-scene-caption{position:absolute;z-index:4;left:var(--pad);bottom:12%;max-width:65%;font-size:clamp(42px,7vw,110px);line-height:.94;letter-spacing:-.07em;color:white;opacity:var(--scene-alpha,0);pointer-events:none;text-shadow:0 2px 30px #0008}
+.liquid-detail.motion-ready .liquid-plane-inner{animation-delay:calc(var(--n) * 75ms)}
+.liquid-section .liquid-service-image{transition:opacity .65s ease,transform 1.15s cubic-bezier(.16,.8,.2,1);transform:scale(1.22) translateX(9%)}
+.liquid-section .liquid-service-image.is-active{transform:scale(1)}
+@media(max-width:760px),(pointer:coarse) and (max-width:1024px){
+.liquid-opening{height:285svh}
+.liquid-hero{display:block;position:sticky;height:100svh;padding:0}
+.liquid-hero-copy{top:14%;left:var(--pad);width:calc(100% - 2 * var(--pad));transform:translate3d(0,var(--text-y,0px),0)}
+.liquid-hero h1{font-size:clamp(46px,12vw,75px)}
+.liquid-visual{margin:0;height:100%;perspective:750px}
+.liquid-plane-inner{box-shadow:0 5px 18px #17191b26}
+.liquid-scene-caption{font-size:clamp(39px,11vw,70px);max-width:85%;bottom:14%}
+}
+}
