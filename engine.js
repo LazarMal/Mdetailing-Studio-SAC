@@ -19,7 +19,7 @@ function track(y,keys){if(y<=keys[0][0])return keys[0][1];for(let i=1;i<keys.len
 function modePosition(y){let a=cuts[2]+H*.62,b=cuts[3]-H*.68;let x=clamp((y-a)/(b-a))*6,k=Math.floor(x),f=x-k;return k+flow(clamp((f-.13)/.74))}
 function stepPosition(y){return clamp((y-(cuts[3]+H*.64))/(cuts[4]-H*.70-(cuts[3]+H*.64)))*3}
 function businessPosition(y){return clamp((y-(cuts[5]+H*.60))/(cuts[6]-H*.64-(cuts[5]+H*.60)))*2}
-function worldTrack(y){let a=cuts[2]+H*.62,b=cuts[3]-H*.68,ring=cuts[0]+H*2.55,wall=cuts[1]+H*1.45;if(y>=a&&y<=b)return 3+modePosition(y);if(y<=ring)return clamp((y-cuts[0])/(ring-cuts[0]));if(y<=wall)return 1+clamp((y-ring)/(wall-ring));return track(y,[[wall,2],[cuts[2]-H*.68,2],[a,3],[b,9],[cuts[3]+H*.48,10],[cuts[3]+H*1.05,11]])}
+const ringAt=2.45,ringRelease=4.05;function worldTrack(y){let a=cuts[2]+H*.62,b=cuts[3]-H*.68,ring=cuts[0]+H*ringAt,release=cuts[0]+H*ringRelease,wall=cuts[1]+H*1.95;if(y>=a&&y<=b)return 3+modePosition(y);if(y<=ring)return clamp((y-cuts[0])/(ring-cuts[0]));if(y<=release)return 1;if(y<=wall)return 1+clamp((y-release)/(wall-release));return track(y,[[wall,2],[cuts[2]-H*.68,2],[a,3],[b,9],[cuts[3]+H*.48,10],[cuts[3]+H*1.05,11]])}
 function phaseBlend(x,i){let p=clamp(x-i,0,1);return flow(p)}
 function continuousPanels(panels,position,semantic,axis='x',offset=0){let low=Math.floor(position),q=flow(position-low);panels.forEach((el,i)=>{let a=i===low?1:i===low+1&&q>.001?1:0;el.style.opacity=String(a);el.style.visibility=a>.001?'visible':'hidden';el.style.zIndex=String(i===low+1?2:1);el.style.transform='none';el.style.clipPath=i===low+1?(axis==='y'?`inset(${(1-q)*100}% 0 0 0)`:`inset(0 0 0 ${(1-q)*100}%)`):'none';el.style.pointerEvents=i===semantic?'auto':'none';el.inert=i!==semantic;el.setAttribute('aria-hidden',String(i!==semantic));})}
 function renderStep(p){let a=Math.round(p);updateStep(a);continuousPanels($$('.screen-slide'),p,a);for(let [i,el] of $$('.device-steps button').entries()){let d=Math.abs(i-p);el.style.opacity=String(.32+.68*Math.max(0,1-d));el.style.setProperty('--step-shift',(i-p)*3+'px')}
@@ -55,11 +55,14 @@ function drift(i,time){
  let depth=z+dz,near=clamp((depth/H+.36)/.70),sway=.16*Math.sin(q+f.r)+.13*Math.sin(r*.77);
  return pose(x+dx,y+dy,depth,a[3]*.65+Math.sin(r)*.28-vy*3,a[4]*.70+Math.sin(k+q*.23)*.38+vx*4,a[5]*.63+sway+vx*6,w*(1+.065*Math.sin(k)),.18*Math.sin(q*.8+f.q)+.09*Math.sin(r),i>=18?.66+.14*near:1,.018+.019*Math.sin(q+f.r));
 }
+// Scroll-driven spin: accelerate a complete revolution, then carry its momentum into the peel.
+function ringTurns(u){let p=Math.max(0,(u-ringAt)/(ringRelease-ringAt));return p<=1?p*p*(2-p):1+.24*(1-Math.exp(-(p-1)/.24))}
+function heroRingAngle(i,time,u){return i/N*TAU+time*.19+ringTurns(u)*TAU}
 function crown(i,time,side=false){
  if(side){let a=i/N*TAU+time*.115,r=H*(mobile?.22:.32),cx=mobile?0:W*.25,cy=mobile?H*.20:0;return pose(cx+Math.sin(a)*r,cy-Math.cos(a)*H*.105+Math.sin(a*2)*H*.012,Math.cos(a)*r*.76,.03+Math.cos(a)*.14,a+Math.PI*.50,Math.sin(a)*.025,H*(mobile?.17:.235),.62+Math.cos(a)*.18,1,.016)}
  // First ring is a dedicated 3D composition. It is complete before the wall starts.
- let u=(sy-seqTop)/H,g=between(u,3.02,4.70),a=i/N*TAU+time*.19+g*.42;
- let r=Math.min(H*(mobile?.225:.22),W*(mobile?.36:.35))*(1+.22*g),w=Math.min(H*(mobile?.16:.18),W*(mobile?.27:.25))*(1+.12*g);
+ let u=(sy-seqTop)/H,g=between(u,ringAt,ringRelease),a=heroRingAngle(i,time,u);
+ let r=Math.min(H*(mobile?.225:.22),W*(mobile?.36:.35))*(1+.17*g),w=Math.min(H*(mobile?.16:.18),W*(mobile?.27:.25))*(1+.075*g);
  let x=Math.sin(a)*r,z=Math.cos(a)*r*.86,y=H*.026-Math.cos(a)*r*.31+Math.sin(a*2)*H*.009;
  return pose(x,y,z,.045+Math.cos(a)*.11,a+Math.PI*.50,Math.sin(a)*.025,w,.42+Math.cos(a)*.13,1,.012);
 }
@@ -146,7 +149,7 @@ function drawWorld(now,dt,tt,alpha,bridgeAmount=0){if(!ready||alpha<=.002||modal
  if(opening&&(k===0||k===1)){let raw=clamp(tt-k),lag=(flight[i].lag-.5)*.52;fLocal=ease(clamp(raw+lag*Math.sin(Math.PI*raw)));}
  if(k>=3&&k<=8){let rank=(i%6)/5*.55+Math.floor(i/6)/3*.45;let stagger=.16;fLocal=flow(clamp((f-rank*stagger)/(1-stagger)));}
  let p=interpolate(A,B,fLocal);if(k>=3&&k<=8){let arc=Math.sin(Math.PI*fLocal),phase=flight[i].q,u=modeSpace().u;p.x+=arc*u*.045*Math.sin(phase);p.y+=arc*u*.052*Math.cos(phase);p.z+=arc*u*.07*Math.sin(phase+.65);p.ry+=arc*.13*Math.sin(phase);p.bend+=arc*.19;}
- if(opening&&(k===0||k===1)){let arc=Math.sin(Math.PI*fLocal)**2,phase=flight[i].q,side=k===0?1:-1;p.x+=H*.12*arc*Math.cos(phase)*side;p.y+=H*.11*arc*Math.sin(phase);p.z+=H*.13*arc*(.6+.4*Math.cos(phase));p.ry+=.16*arc*Math.sin(phase);p.rz+=.12*arc*Math.cos(phase);p.bend+=.20*arc;p.wave+=.018*arc;}
+ if(opening&&(k===0||k===1)){let arc=Math.sin(Math.PI*fLocal)**2,phase=flight[i].q;if(k===0){p.x+=H*.12*arc*Math.cos(phase);p.y+=H*.11*arc*Math.sin(phase);p.z+=H*.13*arc*(.6+.4*Math.cos(phase));}else{let theta=heroRingAngle(i,t,(sy-seqTop)/H);p.x+=H*arc*(.20*Math.cos(theta)+.11*Math.sin(theta));p.z+=H*arc*(.10*Math.cos(theta)-.13*Math.sin(theta));p.y+=H*arc*(.11*Math.sin(theta+phase)-.05);phase=theta}p.ry+=.18*arc*Math.sin(phase);p.rz+=.15*arc*Math.cos(phase);p.bend+=.20*arc;p.wave+=.018*arc;}
  let tail=between(tt,.75,1.25),u=(sy-seqTop)/Math.max(H,1),phase=flight[i].p+u*.92;
  p.x+=tail*Math.sin(phase)*H*.012;p.y+=tail*Math.cos(phase*.83+flight[i].q)*H*.011;
  p.z+=tail*Math.sin(phase*.71+flight[i].r)*H*.026;p.ry+=tail*Math.sin(phase*.64)*.036;p.rz+=tail*Math.cos(phase*.78)*.023;
