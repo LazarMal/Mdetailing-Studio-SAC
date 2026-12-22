@@ -19,7 +19,7 @@ function track(y,keys){if(y<=keys[0][0])return keys[0][1];for(let i=1;i<keys.len
 function modePosition(y){let a=cuts[2]+H*.62,b=cuts[3]-H*.68;let x=clamp((y-a)/(b-a))*6,k=Math.floor(x),f=x-k;return k+flow(clamp((f-.13)/.74))}
 function stepPosition(y){return clamp((y-(cuts[3]+H*.64))/(cuts[4]-H*.70-(cuts[3]+H*.64)))*3}
 function businessPosition(y){return clamp((y-(cuts[5]+H*.60))/(cuts[6]-H*.64-(cuts[5]+H*.60)))*2}
-function worldTrack(y){let a=cuts[2]+H*.62,b=cuts[3]-H*.68;if(y>=a&&y<=b)return 3+modePosition(y);return track(y,[[cuts[0],0],[cuts[0]+H*.90,0],[cuts[0]+H*3.10,1],[cuts[1]+H*.16,1],[cuts[1]+H*1.72,2],[cuts[2]-H*.68,2],[a,3],[b,9],[cuts[3]+H*.48,10],[cuts[3]+H*1.05,11]])}
+function worldTrack(y){let a=cuts[2]+H*.62,b=cuts[3]-H*.68,ring=cuts[0]+H*2.55,wall=cuts[1]+H*1.45;if(y>=a&&y<=b)return 3+modePosition(y);if(y<=ring)return clamp((y-cuts[0])/(ring-cuts[0]));if(y<=wall)return 1+clamp((y-ring)/(wall-ring));return track(y,[[wall,2],[cuts[2]-H*.68,2],[a,3],[b,9],[cuts[3]+H*.48,10],[cuts[3]+H*1.05,11]])}
 function phaseBlend(x,i){let p=clamp(x-i,0,1);return flow(p)}
 function continuousPanels(panels,position,semantic,axis='x',offset=0){let low=Math.floor(position),q=flow(position-low);panels.forEach((el,i)=>{let a=i===low?1:i===low+1&&q>.001?1:0;el.style.opacity=String(a);el.style.visibility=a>.001?'visible':'hidden';el.style.zIndex=String(i===low+1?2:1);el.style.transform='none';el.style.clipPath=i===low+1?(axis==='y'?`inset(${(1-q)*100}% 0 0 0)`:`inset(0 0 0 ${(1-q)*100}%)`):'none';el.style.pointerEvents=i===semantic?'auto':'none';el.inert=i!==semantic;el.setAttribute('aria-hidden',String(i!==semantic));})}
 function renderStep(p){let a=Math.round(p);updateStep(a);continuousPanels($$('.screen-slide'),p,a);for(let [i,el] of $$('.device-steps button').entries()){let d=Math.abs(i-p);el.style.opacity=String(.32+.68*Math.max(0,1-d));el.style.setProperty('--step-shift',(i-p)*3+'px')}
@@ -41,24 +41,24 @@ function pose(x,y,z,rx,ry,rz,w,bend=0,alpha=1,wave=0){return{x,y,z,rx,ry,rz,w,be
 // Each photograph has its own airflow, phase, tilt and speed. All paths are continuous, with no resets.
 const flight=Array.from({length:N},(_,i)=>{const fract=x=>x-Math.floor(x),r=n=>fract(Math.sin((i+1)*127.1+n*311.7)*43758.5453);return {p:r(1)*TAU,q:r(2)*TAU,r:r(3)*TAU,v:.13+r(4)*.15,u:.095+r(5)*.15,depth:.065+r(6)*.065,lag:.22+r(7)*.55,size:.82+r(8)*.32}});
 function drift(i,time){
- let a=initial[i%18],f=flight[i],q=time*f.v+f.p,r=time*f.u+f.q,k=time*.105+f.r;
+ let a=initial[i%18],f=flight[i],q=time*f.v*1.7+f.p,r=time*f.u*1.8+f.q,k=time*.19+f.r;
  let x=a[0]*W,y=a[1]*H,z=a[2]*H,w=a[6]*H*.83*f.size;
  if(i>=18){x=Math.cos(i*2.4)*W*.48;y=Math.sin(i*2.4)*H*.43;z=-H*.34;w=H*.115*f.size;}
  // The slow current transports the whole field; different air pockets carry each object independently.
- let currentX=Math.sin(time*.12)*W*.028,currentY=Math.cos(time*.10)*H*.035;
- let dx=(Math.sin(q)*.052+Math.sin(r*.61+k)*.034)*W+currentX;
- let dy=(Math.cos(r)*.077+Math.sin(q*.63+f.r)*.036)*H+currentY;
+ let currentX=Math.sin(time*.19)*W*.025,currentY=Math.cos(time*.16)*H*.032;
+ let dx=(Math.sin(q)*.071+Math.sin(r*.61+k)*.044)*W+currentX;
+ let dy=(Math.cos(r)*.095+Math.sin(q*.63+f.r)*.043)*H+currentY;
  let dz=(Math.sin(k)*f.depth+Math.cos(r)*.042)*H;
  // Bank into the current, rather than rotating around a fixed, visible pivot.
- let vx=Math.cos(q)*f.v*.075,vy=-Math.sin(r)*f.u*.105;
+ let vx=Math.cos(q)*f.v*1.7*.071,vy=-Math.sin(r)*f.u*1.8*.095;
  if(mobile){x*=.85;y*=.80;dx*=.55;dy*=.67;w*=.64;z*=.73;dz*=.75;}
  let depth=z+dz,near=clamp((depth/H+.36)/.70),sway=.16*Math.sin(q+f.r)+.13*Math.sin(r*.77);
- return pose(x+dx,y+dy,depth,a[3]*.65+Math.sin(r)*.28-vy*3,a[4]*.70+Math.sin(k+q*.23)*.38+vx*4,a[5]*.63+sway+vx*6,w*(1+.045*Math.sin(k)),.27*Math.sin(q*.8+f.q)+.14*Math.sin(r),i>=18?.66+.14*near:1,.018+.019*Math.sin(q+f.r));
+ return pose(x+dx,y+dy,depth,a[3]*.65+Math.sin(r)*.28-vy*3,a[4]*.70+Math.sin(k+q*.23)*.38+vx*4,a[5]*.63+sway+vx*6,w*(1+.065*Math.sin(k)),.18*Math.sin(q*.8+f.q)+.09*Math.sin(r),i>=18?.66+.14*near:1,.018+.019*Math.sin(q+f.r));
 }
 function crown(i,time,side=false){
  if(side){let a=i/N*TAU+time*.115,r=H*(mobile?.22:.32),cx=mobile?0:W*.25,cy=mobile?H*.20:0;return pose(cx+Math.sin(a)*r,cy-Math.cos(a)*H*.105+Math.sin(a*2)*H*.012,Math.cos(a)*r*.76,.03+Math.cos(a)*.14,a+Math.PI*.50,Math.sin(a)*.025,H*(mobile?.17:.235),.62+Math.cos(a)*.18,1,.016)}
  // First ring is a dedicated 3D composition. It is complete before the wall starts.
- let u=(sy-seqTop)/H,g=between(u,3.02,4.70),a=i/N*TAU+time*.095+g*.42;
+ let u=(sy-seqTop)/H,g=between(u,3.02,4.70),a=i/N*TAU+time*.19+g*.42;
  let r=Math.min(H*(mobile?.225:.22),W*(mobile?.36:.35))*(1+.22*g),w=Math.min(H*(mobile?.16:.18),W*(mobile?.27:.25))*(1+.12*g);
  let x=Math.sin(a)*r,z=Math.cos(a)*r*.86,y=H*.026-Math.cos(a)*r*.31+Math.sin(a*2)*H*.009;
  return pose(x,y,z,.045+Math.cos(a)*.11,a+Math.PI*.50,Math.sin(a)*.025,w,.42+Math.cos(a)*.13,1,.012);
@@ -111,11 +111,11 @@ function localAir(p,i,dt,weight){let a=airOffsets[i],q=1/Math.max(.17,1-p.z/(H*1
  let dist=Math.hypot(dx,dy),r=clamp(p.w*q*.79+H*.045,62,240),force=heroPointer&&canHover.matches?Math.pow(clamp(1-dist/r),1.6)*weight:0;
  let dir=dist>3?Math.atan2(dy,dx):flight[i].p,amount=Math.min(H*.12,p.w*.52)*force/q;
  let target={x:Math.cos(dir)*amount,y:Math.sin(dir)*amount,z:-H*.065*force,rx:Math.sin(dir)*.19*force,ry:-Math.cos(dir)*.27*force,rz:Math.sin(dir)*.12*force};
- let f=1-Math.exp(-dt/(force>.05?.16:.40));for(let k of Object.keys(a)){a[k]=mix(a[k],target[k],f);p[k]+=a[k];}
+ let f=1-Math.exp(-dt/(force>.05?.095:.25));for(let k of Object.keys(a)){a[k]=mix(a[k],target[k],f);p[k]+=a[k];}
  return force;
 }
 function openingAge(now){return openingStart<0?0:(now-openingStart)/1000}
-function openingPose(p,i,now,tt){let age=openingAge(now),f=flight[i],u=clamp((age-(.06+f.lag*.38))/1.35);let a=1-quint(u);a*=1-between(tt,0,.28);let direction=f.p;
+function openingPose(p,i,now,tt){let age=openingAge(now),f=flight[i],u=clamp((age-(.035+f.lag*.22))/.88);let a=1-quint(u);a*=1-between(tt,0,.28);let direction=f.p;
  p.x+=Math.cos(direction)*W*.19*a;p.y+=Math.sin(direction)*H*.24*a;p.z-=H*.26*a;p.w*=1-.24*a;p.rx+=Math.sin(direction)*.20*a;p.ry+=Math.cos(direction)*.32*a;p.alpha*=1-.98*a;
  return a;
 }
@@ -143,17 +143,17 @@ let renderAt=0,opticAt=0,frameHistory=[],quality=1,qualityTime=0,frameCounter=0,
 function drawWorld(now,dt,tt,alpha,bridgeAmount=0){if(!ready||alpha<=.002||modalOpen)return;if(!gl&&now-renderAt<22)return;if(!gl)renderAt=now;if(openingStart<0)openingStart=now;let st=bridgeAmount>0?($('.screen-slide.active .screen-stage-inner')||layerRefs.stage).getBoundingClientRect():null;let k=Math.floor(tt),f=flow(tt-k),opening=tt<2.001&&sy<cuts[2]-H*.68,wave=clamp(Math.abs(vel)/2400)*.038,smooth=1-Math.exp(-dt/.055),items=[];for(let i=0;i<N;i++){let A=getPose(k,i,t),B=getPose(k+1,i,t),fLocal=k===0?flow(clamp(f+(flight[i].lag-.50)*.48*Math.sin(Math.PI*f))):flow(clamp(f+(Math.sin(i*1.7)*.07)*Math.sin(Math.PI*f)));
  // A wave of independent cards peels off the crown into the left-hand wall.
  // Staggered local progress, continuous at both ends, so the transition works backwards too.
- if(opening&&k===1){let rank=(i%6)/5*.48+Math.floor(i/6)/3*.52,stagger=.28;fLocal=ease(clamp((f-rank*stagger)/(1-stagger)));}
+ if(opening&&(k===0||k===1)){let raw=clamp(tt-k),lag=(flight[i].lag-.5)*.52;fLocal=ease(clamp(raw+lag*Math.sin(Math.PI*raw)));}
  if(k>=3&&k<=8){let rank=(i%6)/5*.55+Math.floor(i/6)/3*.45;let stagger=.16;fLocal=flow(clamp((f-rank*stagger)/(1-stagger)));}
  let p=interpolate(A,B,fLocal);if(k>=3&&k<=8){let arc=Math.sin(Math.PI*fLocal),phase=flight[i].q,u=modeSpace().u;p.x+=arc*u*.045*Math.sin(phase);p.y+=arc*u*.052*Math.cos(phase);p.z+=arc*u*.07*Math.sin(phase+.65);p.ry+=arc*.13*Math.sin(phase);p.bend+=arc*.19;}
- if(opening&&k===1){let arc=Math.sin(Math.PI*fLocal),phase=flight[i].q;p.x+=H*.10*arc*Math.cos(phase);p.y-=H*(.10+.055*Math.sin(phase))*arc;p.z+=H*.22*arc;p.ry+=.23*arc*Math.sin(phase);p.rz+=.16*arc*Math.cos(phase);p.bend+=.44*arc;p.wave+=.026*arc;}
+ if(opening&&(k===0||k===1)){let arc=Math.sin(Math.PI*fLocal)**2,phase=flight[i].q,side=k===0?1:-1;p.x+=H*.12*arc*Math.cos(phase)*side;p.y+=H*.11*arc*Math.sin(phase);p.z+=H*.13*arc*(.6+.4*Math.cos(phase));p.ry+=.16*arc*Math.sin(phase);p.rz+=.12*arc*Math.cos(phase);p.bend+=.20*arc;p.wave+=.018*arc;}
  let tail=between(tt,.75,1.25),u=(sy-seqTop)/Math.max(H,1),phase=flight[i].p+u*.92;
  p.x+=tail*Math.sin(phase)*H*.012;p.y+=tail*Math.cos(phase*.83+flight[i].q)*H*.011;
  p.z+=tail*Math.sin(phase*.71+flight[i].r)*H*.026;p.ry+=tail*Math.sin(phase*.64)*.036;p.rz+=tail*Math.cos(phase*.78)*.023;
  p.wave+=wave*Math.sin(i*.8+t*2)+tail*.009*Math.sin(phase+t*.22);p.dream=clamp(Math.abs(vel)/1800)*(.18+.25*flight[i].lag);p.bend+=clamp(vel/5600,-.25,.25)*Math.sin(i*.55+t*.7);p.x+=px*(7+Math.max(0,p.z/H)*20);p.y+=py*(7+Math.max(0,p.z/H)*20);
  if(opening){let airWeight=1-between(tt,.15,.86),launch=openingPose(p,i,now,tt),push=localAir(p,i,dt,airWeight),depth=clamp((Math.abs(p.z/H)-.12)/.46),perCard=.35+.65*Math.sin(t*.33+flight[i].q)**2;let optical=clamp((depth*.38+push*.5+launch*.22+Math.abs(vel)/2800*.20)*perCard);p.dream=Math.max(p.dream,optical);p.chrom=optical*.008;p.heroRim=optical;}
  if(bridgeAmount>0){let q=bridgeAmount,cx=st.left+st.width*.50-W/2,cy=st.top+st.height*.50-H/2;let theta=i*.33+t*.12;let bend=pose(cx+Math.cos(theta)*st.width*.23*(1-q),cy+Math.sin(theta)*st.height*.19*(1-q),-H*.10+Math.sin(theta)*H*.10,0,theta*.12,Math.sin(theta)*.13,Math.max(25,Math.min(st.width*.42,H*.25))*(1-.35*q),.12,1,.012);bend.dream=p.dream;p=interpolate(p,bend,q);}
-let follow=k===0?1-Math.exp(-dt/(.055+flight[i].lag*.045)):smooth;poses[i]=poses[i]?interpolate(poses[i],p,follow):p;items.push({p:{...poses[i],alpha:poses[i].alpha},i});}if(opening&&window.__mdDebug)window.__mdOpening={formation:tt,age:openingAge(now),repulsion:Math.max(...airOffsets.map(a=>Math.hypot(a.x,a.y))),cards:items.map(({p,i})=>({i,x:p.x,y:p.y,z:p.z,w:p.w,alpha:p.alpha}))};if(window.__mdDebug&&tt>=2.8&&tt<=9.2)window.__mdFormations={formation:tt,cards:items.map(({p,i})=>({i,x:p.x,y:p.y,z:p.z,w:p.w,alpha:p.alpha}))};items.sort((a,b)=>a.p.z-b.p.z);if(gl){gl.clear(gl.COLOR_BUFFER_BIT);for(const {p,i} of items){let tex=textures[paletteOrder[i%paletteOrder.length]];if(tex)drawGL(p,tex)}}else if(ctx){ctx.clearRect(0,0,W,H);for(const {p,i} of items){let im=images[paletteOrder[i%paletteOrder.length]];if(im)draw2D(p,im)}}}
+let follow=opening?1-Math.exp(-dt/(.033+flight[i].lag*.025)):smooth;poses[i]=poses[i]?interpolate(poses[i],p,follow):p;items.push({p:{...poses[i],alpha:poses[i].alpha},i});}if(opening&&window.__mdDebug)window.__mdOpening={formation:tt,age:openingAge(now),repulsion:Math.max(...airOffsets.map(a=>Math.hypot(a.x,a.y))),cards:items.map(({p,i})=>({i,x:p.x,y:p.y,z:p.z,w:p.w,alpha:p.alpha}))};if(window.__mdDebug&&tt>=2.8&&tt<=9.2)window.__mdFormations={formation:tt,cards:items.map(({p,i})=>({i,x:p.x,y:p.y,z:p.z,w:p.w,alpha:p.alpha}))};items.sort((a,b)=>a.p.z-b.p.z);if(gl){gl.clear(gl.COLOR_BUFFER_BIT);for(const {p,i} of items){let tex=textures[paletteOrder[i%paletteOrder.length]];if(tex)drawGL(p,tex)}}else if(ctx){ctx.clearRect(0,0,W,H);for(const {p,i} of items){let im=images[paletteOrder[i%paletteOrder.length]];if(im)draw2D(p,im)}}}
 function animateFormat(ph,dt){if(performance.now()>formatLock&&!reduced){let position=clamp((ph-.08)/.82)*2;setFormat(Math.round(position));formatMix=mix(formatMix,position,1-Math.exp(-dt/.12));}else formatMix=mix(formatMix,formatMode,1-Math.exp(-dt/.24));let sp=layerRefs.formatSpace,frame=layerRefs.formatFrame;let ww=sp.clientWidth,hh=sp.clientHeight;if(!ww||!hh)return;let ar=formatMix<1?mix(9/16,1,formatMix):mix(1,16/9,formatMix-1);let fw=Math.min(ww*.88,hh*.84*ar),fh=fw/ar;frame.style.setProperty('--fw',fw+'px');frame.style.setProperty('--fh',fh+'px');orbitPlanes.forEach((el,i)=>{let a=i/orbitPlanes.length*TAU+t*.35;let r=fw*.27,xx=Math.sin(a)*r,yy=Math.cos(a)*fh*.16,zz=Math.cos(a)*Math.min(fw,fh)*.18;el.style.transform=`translate(-50%,-50%) translate3d(${xx}px,${yy}px,${zz}px) rotateZ(-12deg) rotateY(${a*180/Math.PI+90}deg)`;el.style.zIndex=String(Math.round(100+zz));});}
 // One moving photographic surface: preview → full bleed → business screen. The renderer and clock never reset.
 function surfaceRect(el){let r=el.getBoundingClientRect(),pr=pin.getBoundingClientRect();return {x:r.left-pr.left,y:r.top-pr.top,w:Math.max(1,r.width),h:Math.max(1,r.height)};}
@@ -177,7 +177,7 @@ function sharedSurface(y,now,dt){if(!opticalHost)return;
 }
 function animate(now){if(document.hidden){requestAnimationFrame(animate);last=now;return}let dt=Math.min(.07,Math.max(.001,(now-last)/1000));last=now;t+=reduced?0:dt;
 if(navTarget!==null){let a=clamp((now-navStart)/850);scrollTo(0,mix(navFrom,navEnd,1-Math.pow(1-a,4)));if(a>=1)navTarget=null}
-let actual=scrollY,prev=sy;sy=mix(sy,actual,reduced?1:1-Math.exp(-dt/.095));if(Math.abs(sy-actual)<.1)sy=actual;vel=mix(vel,clamp((sy-prev)/dt,-3200,3200),1-Math.exp(-dt/.12));px=mix(px,tx,1-Math.exp(-dt/.30));py=mix(py,ty,1-Math.exp(-dt/.30));
+let actual=scrollY,prev=sy;sy=mix(sy,actual,reduced?1:1-Math.exp(-dt/(actual<cuts[1]? .06:.095)));if(Math.abs(sy-actual)<.1)sy=actual;vel=mix(vel,clamp((sy-prev)/dt,-3200,3200),1-Math.exp(-dt/.12));px=mix(px,tx,1-Math.exp(-dt/.30));py=mix(py,ty,1-Math.exp(-dt/.30));
 if(!reduced){let y=clamp(sy,seqTop,seqEnd),actualInside=actual<seqEnd+H;let idx=span.length-1;for(let i=0;i<span.length;i++){if(y<cuts[i+1]){idx=i;break}}let ph=sceneProgress(y,idx);let edge=H*.67;let outIdx=-1,inIdx=-1,k=0;
 // 0.76 viewport-wide handoffs, while the same world remains pinned.
 for(let i=1;i<cuts.length-1;i++){if(Math.abs(y-cuts[i])<edge){outIdx=i-1;inIdx=i;k=flow((y-(cuts[i]-edge))/(edge*2));break}}
@@ -192,7 +192,7 @@ let hp=sceneProgress(y,0),pp=sceneProgress(y,1),mp=sceneProgress(y,2),dp=scenePr
 tt=worldTrack(y);if(y<cuts[3]+H*1.18){worldAlpha=1-between(y,cuts[3]+H*.36,cuts[3]+H*1.18);dockAmount=between(y,cuts[3]-H*.58,cuts[3]+H*.96);}
 window.__mdMotion={chapter:idx,progress:ph,formation:tt,step:stepPosition(y),scroll:y};
 // Hero typography moves out on opposite sides as the posters gather in the center.
-if(w[0]>0){let u=(y-seqTop)/H,h=between(u,.98,2.55),age=openingAge(now),a=between(age,.12,.95),b=between(age,.32,1.22);if(openingStart<0){a=b=0}let skip=between(u,0,.45);a=mix(a,1,skip);b=mix(b,1,skip);layerRefs.title.style.opacity=String(1-h);let spans=title.children;spans[0].style.opacity=String(a);spans[1].style.opacity=String(b);for(let j=0;j<2;j++){let fade=between(u,.72+j*.12,2.3+j*.10);spans[j].style.setProperty('--hero-mask-solid',(100-100*fade)+'%');spans[j].style.setProperty('--hero-mask-end',(100-72*fade)+'%')}place(spans[0],-W*.12*h,-H*.055*h+H*.035*(1-a));place(spans[1],W*.12*h,-H*.055*h+H*.035*(1-b));foot.style.opacity=String(mix(between(age,.66,1.55),1,skip)*(1-between(u,.86,2.14)));place(foot,0,20*h+22*(1-b))}
+if(w[0]>0){let u=(y-seqTop)/H,h=between(u,.98,2.55),age=openingAge(now),a=between(age,.06,.68),b=between(age,.18,.88);if(openingStart<0){a=b=0}let skip=between(u,0,.45);a=mix(a,1,skip);b=mix(b,1,skip);layerRefs.title.style.opacity=String(1-h);let spans=title.children;spans[0].style.opacity=String(a);spans[1].style.opacity=String(b);for(let j=0;j<2;j++){let fade=between(u,.72+j*.12,2.3+j*.10);spans[j].style.setProperty('--hero-mask-solid',(100-100*fade)+'%');spans[j].style.setProperty('--hero-mask-end',(100-72*fade)+'%')}place(spans[0],-W*.12*h,-H*.055*h+H*.035*(1-a));place(spans[1],W*.12*h,-H*.055*h+H*.035*(1-b));foot.style.opacity=String(mix(between(age,.34,1.04),1,skip)*(1-between(u,.86,2.14)));place(foot,0,20*h+22*(1-b))}
 if(w[1]>0){let inP=between(y,cuts[1]+H*.90,cuts[1]+H*1.85),outP=between(y,cuts[2]-H*.55,cuts[2]+edge),q=inP*(1-outP);place(pc,mobile?0:(1-q)*W*.53,mobile?(1-q)*H*.52:0);pc.style.opacity=String(inP);pn.style.opacity=String(q);let children=[...pc.children];children.forEach((el,i)=>{let v=between(y,cuts[1]+H*(1.02+i*.16),cuts[1]+H*(1.80+i*.12));el.style.opacity=String(v);el.style.transform=`translate3d(0,${(1-v)*28}px,0)`});}
 if(w[2]>0){let inP=between(y,cuts[2]-edge,cuts[2]+edge),outP=between(y,cuts[3]-edge,cuts[3]+edge);place(layerRefs.mode,-W*.29*(1-inP+outP),0);layerRefs.mode.style.opacity=String(inP*(1-between(outP,0,.40)));$('.mode-ticks').style.opacity=$('#modeIndex').style.opacity=layerRefs.mode.style.opacity;let m=modePosition(y);updateMode(Math.round(m));$$(`.mode-button`).forEach((el,i)=>{let d=Math.abs(i-m);el.style.setProperty("--mode-weight",Math.max(0,1-d));el.style.color=`rgb(${Math.round(28+Math.min(1,d/2.7)*142)} ${Math.round(28+Math.min(1,d/2.7)*142)} ${Math.round(30+Math.min(1,d/2.7)*142)})`});}
 if(w[3]>0||y>=cuts[4]-H*1.02&&y<cuts[4]+H*.48){let enter=between(y,cuts[3]-edge,cuts[3]+H*.65),leave=between(y,cuts[4]-H*1.02,cuts[4]+H*.48);let d=stepPosition(y);renderStep(d);let camera=track(dp,[[0,0],[.20,0],[.42,.14],[.63,.05],[.82,.17],[1,.25]]);place(layerRefs.stage,-W*.10*(1-enter),H*.045*(1-enter),.85+.15*enter+.055*leave);layerRefs.stage.style.opacity=String(between(enter,.12,.50));layerRefs.frame.style.transform=`rotateY(${(1-enter)*-9+px*1.2*(1-leave)}deg) rotateX(${(1-enter)*5-py*1.2*(1-leave)}deg) scale(${.91+.09*enter+camera})`;place(layerRefs.steps,W*.14*(1-enter),H*.055*(1-enter)-H*.10*leave);layerRefs.steps.style.opacity=String(between(y,cuts[3]+H*.18,cuts[3]+H*.58)*(1-leave));}
