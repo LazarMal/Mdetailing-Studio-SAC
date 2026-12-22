@@ -150,7 +150,7 @@
 /* Transition layers only obscure the outgoing frame when deliberately revealing a new surface. */
 .motion-pin>#business{background:transparent!important}.motion-pin>#business.is-visible:has(.business-stage){background:transparent!important}.motion-pin>#on-the-go{background:transparent!important}.motion-pin>#formats{background:transparent!important}
 .motion-pin>#business[data-wipe="true"]{background:var(--paper)!important}
-.motion-pin #intro .hero h1 span{display:block;will-change:transform}
+#intro.hero h1 span{display:block;will-change:transform}
 .motion-pin #layouts .mode-left,.motion-pin #process .device-steps{transform-origin:center left}
 
 /* 12.5 — continuous scroll, independent layered screen artwork. */
@@ -202,17 +202,17 @@
 .motion-pin .device-frame{will-change:transform}
 .motion-pin #business .business-stage{overflow:hidden}
 
-/* Private educational study — reference hero geometry measured at 1363 x 936. */
-@media(min-width:761px) and (pointer:fine){
- .motion-pin #intro .hero h1{left:4.444vw;right:4.444vw;top:13.04%;font-size:clamp(56px,6.944vw,176px);line-height:.9;font-weight:500;letter-spacing:-.065em;gap:2vw}
- .motion-pin #intro .hero h1>span:first-child{max-width:46%;text-align:left}
- .motion-pin #intro .hero h1>span:last-child{max-width:49%;text-align:right}
+/* School Hero Study 01 — corrected selectors for section#intro.hero. */
+@media(min-width:761px) and (pointer:fine),(min-width:1025px){
+ #intro.hero h1{left:4.444vw;right:4.444vw;top:13.04%;font-size:clamp(56px,6.944vw,176px);line-height:.9;font-weight:500;letter-spacing:-.065em;gap:2vw}
+ #intro.hero h1>span:first-child{max-width:46%;text-align:left}
+ #intro.hero h1>span:last-child{max-width:49%;text-align:right}
  .motion-pin #intro .hero-foot{left:29.5%;right:4.444%;bottom:2.4%;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vw;align-items:end;max-width:46.5vw}
  .motion-pin #intro .hero-foot p{font-size:clamp(13px,1.08vw,20px);line-height:1.15;font-weight:600;letter-spacing:-.035em;max-width:19vw;text-align:left;justify-self:start}
  .motion-pin #intro .hero-foot p:first-child{transform:translateY(-7.8vh)}
  .motion-pin #intro .hero-foot p:nth-child(2){transform:translateY(-2.8vh)}
  .motion-pin #intro .hero-foot .hero-note{justify-self:start;text-align:left}
  .motion-pin #intro .hero-note a{gap:7px;line-height:1.15}
- .motion-pin #intro .hero h1>span{will-change:transform,opacity,mask-image;-webkit-mask-image:linear-gradient(var(--hero-mask-dir,90deg),#000 0%,#000 var(--hero-mask-solid,100%),transparent var(--hero-mask-end,100%));mask-image:linear-gradient(var(--hero-mask-dir,90deg),#000 0%,#000 var(--hero-mask-solid,100%),transparent var(--hero-mask-end,100%))}
- .motion-pin #intro .hero h1>span:last-child{--hero-mask-dir:270deg}
+ #intro.hero h1>span{will-change:transform,opacity,mask-image;-webkit-mask-image:linear-gradient(var(--hero-mask-dir,90deg),#000 0%,#000 var(--hero-mask-solid,100%),transparent var(--hero-mask-end,100%));mask-image:linear-gradient(var(--hero-mask-dir,90deg),#000 0%,#000 var(--hero-mask-solid,100%),transparent var(--hero-mask-end,100%))}
+ #intro.hero h1>span:last-child{--hero-mask-dir:270deg}
 }
