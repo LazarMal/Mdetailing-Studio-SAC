@@ -59,3 +59,19 @@ price_html=price_html.replace('</head>','<link rel="stylesheet" href="../price-s
 price_target.write_text(price_html)
 wrap('kontakt','Razgovarajmo.','Zakažite termin ili zatražite individualnu ponudu.','''<div class="subdetails"><div><h3><a href="tel:+381612117615">061 211 7615 ↗</a></h3><p>Valjevska 5, Zrenjanin<br>Pon–pet 08–20 h · Subota 09–15 h<br>Radno vreme potvrditi telefonom.</p></div><div><h3>Pripremite upit</h3><p>Popunite podatke i kopirajte poruku. Upit se ne šalje automatski.</p></div></div><form id="inquiry"><label>Usluga<select id="kind"><option>Dubinsko pranje vozila</option><option>Poliranje vozila</option><option>Dubinsko pranje nameštaja</option><option>Podovi i poslovni prostori</option><option>Iznajmljivanje</option></select></label><label>Ime<input id="name" required></label><label>Telefon<input id="phone" type="tel"></label><label>Detalji<textarea id="details" required></textarea></label><button class="pill" type="submit">Pripremi upit ↗</button><textarea id="message" readonly hidden></textarea><output id="msg"></output></form><script>document.getElementById('inquiry').onsubmit=async e=>{e.preventDefault();let t=['Usluga: '+document.getElementById('kind').value,'Ime: '+document.getElementById('name').value,'Telefon: '+document.getElementById('phone').value,'Detalji: '+document.getElementById('details').value].join('\\n');let a=document.getElementById('message');a.hidden=false;a.value=t;a.select();try{await navigator.clipboard.writeText(t);document.getElementById('msg').textContent='Upit kopiran. Pošaljite ga putem izabranog kanala.'}catch{document.getElementById('msg').textContent='Kopirajte pripremljeni tekst.'}};</script>''')
 
+
+# Apply shared studio pages and global contact overlay after all route generation.
+studio_bodies=json.loads((D/'studio-bodies.json').read_text())
+for route in ['index.html',*studio_bodies,'usluge/automobili/index.html','cenovnik/index.html','kontakt/index.html']:
+ studio_target=D/route
+ studio_html=studio_target.read_text()
+ if route in studio_bodies:
+  studio_html=re.sub(r'<main class="subpage">.*?</main>',lambda _:studio_bodies[route],studio_html,flags=re.S)
+ def studio_header(match):
+  h=match.group(0)
+  h=re.sub(r'<a href="(?:[^"]*kontakt/index\.html|#kontakt)">Kontakt</a>','',h)
+  return re.sub(r'(<a\b[^>]*class="pill"[^>]*>)Zakažite(?=\s|<)',r'\1Kontakt',h)
+ studio_html=re.sub(r'<header.*?</header>',studio_header,studio_html,count=1,flags=re.S)
+ prefix='../'*(len(Path(route).parts)-1)
+ studio_html=studio_html.replace('</head>',f'<link rel="stylesheet" href="{prefix}studio-pages.css"></head>').replace('</body>',f'<script src="{prefix}studio-pages.js"></script></body>')
+ studio_target.write_text(studio_html)
