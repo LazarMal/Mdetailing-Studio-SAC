@@ -1,0 +1,73 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://mdetailing.rs/#business",
+  "name": "MDetailing",
+  "url": "https://mdetailing.rs/",
+  "telephone": "+381612117615",
+  "email": "mdetailingzr@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Valjevska 5",
+    "addressLocality": "Zrenjanin",
+    "postalCode": "23000",
+    "addressCountry": "RS"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "Zrenjanin"
+  },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=MDetailing%2C%20Valjevska%205%2C%20Zrenjanin",
+  "sameAs": [
+    "https://www.instagram.com/mdetailing_zr/",
+    "https://www.instagram.com/dubinskopranjezr/"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Usluge MDetailing",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Dubinsko pranje automobila"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Poliranje automobila"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Keramička zaštita"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Dubinsko pranje nameštaja"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Mašinsko pranje podova"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Iznajmljivanje mašina za dubinsko pranje"
+        }
+      }
+    ]
+  }
+}
