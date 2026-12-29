@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "index.html": [
+      "Dubinsko pranje nameštaja i vozila u Zrenjaninu | MDetailing",
+      "Profesionalno dubinsko pranje nameštaja i automobila u Zrenjaninu, poliranje vozila, keramička zaštita, mašinsko pranje podova i iznajmljivanje mašina."
+    ],
+    "usluge/index.html": [
+      "Usluge dubinskog pranja i detailinga | MDetailing Zrenjanin",
+      "Dubinsko čišćenje nameštaja, sedišta i tepiha vozila, poliranje, keramika, pranje podova i najam mašina u Zrenjaninu."
+    ],
+    "usluge/automobili/index.html": [
+      "Dubinsko pranje i poliranje automobila | MDetailing Zrenjanin",
+      "Detailing enterijera i eksterijera vozila, pranje sedišta, poliranje laka i farova, keramička zaštita i ozonizacija u Zrenjaninu."
+    ],
+    "usluge/namestaj/index.html": [
+      "Dubinsko pranje nameštaja i dušeka | MDetailing Zrenjanin",
+      "Dubinsko čišćenje kauča, ugaonih garnitura, fotelja, stolica i dušeka. Tretman fleka, mirisa i nečistoća u Zrenjaninu."
+    ],
+    "usluge/podovi/index.html": [
+      "Mašinsko pranje i poliranje podova | MDetailing Zrenjanin",
+      "Profesionalno čišćenje podova u lokalima, kancelarijama, halama i magacinima u Zrenjaninu. Individualna ponuda."
+    ],
+    "usluge/iznajmljivanje-masina/index.html": [
+      "Iznajmljivanje mašine za dubinsko pranje | MDetailing Zrenjanin",
+      "Najam mašine Combo Star 10/1 za dubinsko pranje nameštaja i vozila na 24, 48 ili 72 sata, uz opremu i mogućnost dostave."
+    ],
+    "cenovnik/index.html": [
+      "Cene dubinskog pranja i poliranja | MDetailing Zrenjanin",
+      "Cenovnik dubinskog pranja nameštaja, detailinga vozila, poliranja i iznajmljivanja mašina u Zrenjaninu."
+    ],
+    "o_nama/index.html": [
+      "O nama – profesionalno dubinsko pranje | MDetailing Zrenjanin",
+      "Tim sa višegodišnjim iskustvom u dubinskom čišćenju nameštaja i vozila, profesionalna oprema i individualni pristup u Zrenjaninu."
+    ],
+    "galerija/index.html": [
+      "Galerija radova pre i posle dubinskog pranja | MDetailing Zrenjanin",
+      "Primeri čišćenja enterijera automobila, sedišta, kauča, ugaonih garnitura i fotelja u Zrenjaninu."
+    ],
+    "kontakt/index.html": [
+      "Kontakt i zakazivanje dubinskog pranja | MDetailing Zrenjanin",
+      "Zakažite dubinsko pranje ili zatražite besplatnu procenu. Valjevska 5, Zrenjanin, 061 211 7615."
+    ]
+  },
+  "edits": {
+    "index.html": [
+      [
+        "Profesionalna nega površina u Zrenjaninu.",
+        "Dubinsko pranje i detailing u Zrenjaninu."
+      ],
+      [
+        "Pažljivo biramo postupak prema materijalu, stanju i nameni.",
+        "Profesionalna oprema i preparati prilagođeni svakom materijalu."
+      ],
+      [
+        "Dubinsko pranje, poliranje i nega materijala. Za privatne i poslovne klijente u Zrenjaninu.",
+        "Dubinsko pranje nameštaja i vozila, poliranje i nega podova u Zrenjaninu."
+      ],
+      [
+        "Dodatna oprema i hemija prema dogovoru.",
+        "Mašina, koncentrat i četke uključeni."
+      ]
+    ],
+    "usluge/index.html": [
+      [
+        "Profesionalna nega automobila, nameštaja i poslovnih prostora.",
+        "Dubinsko pranje, poliranje vozila i nega poslovnih prostora u Zrenjaninu."
+      ],
+      [
+        "Dubinsko pranje, poliranje i zaštita.",
+        "Dubinsko pranje sedišta, poliranje laka i keramička zaštita."
+      ],
+      [
+        "Dubinsko pranje tapaciranih površina.",
+        "Dubinsko pranje kauča, garnitura, fotelja i dušeka."
+      ]
+    ],
+    "usluge/automobili/index.html": [
+      [
+        "Dubinsko pranje sedišta, naslona, tepiha i podova, čišćenje plastike i uklanjanje neprijatnih mirisa.",
+        "Dubinsko pranje sedišta, naslona, tepiha i podova, detaljno čišćenje plastike i tretman neprijatnih mirisa."
+      ],
+      [
+        "Keramička zaštita laka, felni, stakala, plastike i tkanine prema izabranom tretmanu.",
+        "Keramička zaštita laka na 1, 3 ili 5 godina prema tretmanu; zaštita felni, stakala, plastike i tkanine."
+      ]
+    ],
+    "usluge/namestaj/index.html": [
+      [
+        "Dubinsko pranje tapaciranog nameštaja, za dom i poslovni prostor.",
+        "Dubinsko pranje nameštaja u Zrenjaninu, za dom i poslovni prostor."
+      ],
+      [
+        "Tretman tapaciranih površina prema vrsti materijala.",
+        "Čišćenje i zaštita tapaciranih površina prema vrsti materijala."
+      ],
+      [
+        "Čišćenje tapaciranih fotelja, stolica, taburea i jastuka prema vrsti tkanine.",
+        "Čišćenje fotelja, stolica, taburea i jastuka, uz negu i zaštitu tkanine."
+      ]
+    ],
+    "usluge/podovi/index.html": [
+      [
+        "Profesionalno mašinsko pranje i poliranje podova u firmama, halama i magacinima.",
+        "Mašinsko pranje i poliranje podova u firmama, halama i magacinima u Zrenjaninu."
+      ]
+    ],
+    "usluge/iznajmljivanje-masina/index.html": [
+      [
+        "Mašina za dubinsko pranje nameštaja i vozila, uz dogovor o opremi i terminu.",
+        "Iznajmljivanje mašine za dubinsko pranje nameštaja i vozila u Zrenjaninu."
+      ],
+      [
+        "Combo Star 10/1, 0,5 l koncentrata, četka za šrafilicu i ručna četka.",
+        "Combo Star 10/1, 0,5 l koncentrata (razblaživanje 1:20), četka za šrafilicu i ručna četka."
+      ]
+    ],
+    "o_nama/index.html": [
+      [
+        "MDetailing — detailing i dubinsko pranje u Zrenjaninu.",
+        "Višegodišnje iskustvo u profesionalnom dubinskom pranju u Zrenjaninu."
+      ],
+      [
+        "Koristimo profesionalnu opremu i pažljivo biramo preparate prema materijalu.",
+        "Koristimo profesionalnu opremu i ekološki prihvatljive preparate prilagođene materijalu."
+      ]
+    ],
+    "galerija/index.html": [
+      [
+        "Pogledajte rezultate dubinskog pranja i detailinga enterijera.",
+        "Dubinsko pranje sedišta, tepiha i enterijera vozila, uključujući ozonizaciju."
+      ],
+      [
+        "Primeri dubinskog čišćenja tapaciranih garnitura, kauča i fotelja.",
+        "Dubinsko pranje ugaonih garnitura, kauča i fotelja, uz tretman fleka."
+      ]
+    ],
+    "cenovnik/index.html": [
+      [
+        "Od detalja na automobilu do velikih poslovnih prostora. Pronađite uslugu i okvirnu cenu.",
+        "Cene dubinskog pranja, poliranja vozila, čišćenja nameštaja i najma mašina."
+      ],
+      [
+        "<span>Komplet detailing</span>",
+        "<span>Komplet detailing</span>"
+      ],
+      [
+        "<dt>Baby dušek</dt>",
+        "<dt>Baby dušek obostrano</dt>"
+      ]
+    ],
+    "kontakt/index.html": [
+      [
+        "Zakažite termin ili zatražite individualnu ponudu.",
+        "Zakažite dubinsko pranje ili zatražite besplatnu procenu u Zrenjaninu."
+      ]
+    ]
+  }
+}

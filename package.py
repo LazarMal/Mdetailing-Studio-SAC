@@ -75,3 +75,7 @@ for route in ['index.html',*studio_bodies,'usluge/automobili/index.html','cenovn
  prefix='../'*(len(Path(route).parts)-1)
  studio_html=studio_html.replace('</head>',f'<link rel="stylesheet" href="{prefix}studio-pages.css"></head>').replace('</body>',f'<script src="{prefix}studio-pages.js"></script></body>')
  studio_target.write_text(studio_html)
+
+# Apply source-grounded SEO copy to the generated routes.
+from seo_copy import apply_seo
+apply_seo(D)
