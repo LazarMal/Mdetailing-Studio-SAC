@@ -79,3 +79,6 @@ for route in ['index.html',*studio_bodies,'usluge/automobili/index.html','cenovn
 # Apply source-grounded SEO copy to the generated routes.
 from seo_copy import apply_seo
 apply_seo(D)
+
+from local_content import apply_local_content
+apply_local_content(D)

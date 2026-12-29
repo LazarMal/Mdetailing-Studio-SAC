@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Draft: existing production paths only; verify canonicals and add service routes at launch. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://mdetailing.rs/</loc></url>
+  <url><loc>https://mdetailing.rs/usluge</loc></url>
+  <url><loc>https://mdetailing.rs/o_nama</loc></url>
+  <url><loc>https://mdetailing.rs/galerija</loc></url>
+  <url><loc>https://mdetailing.rs/kontakt</loc></url>
+</urlset>

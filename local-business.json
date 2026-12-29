@@ -14,10 +14,10 @@
     "addressCountry": "RS"
   },
   "areaServed": {
-    "@type": "City",
-    "name": "Zrenjanin"
+    "@type": "Place",
+    "name": "Zrenjanin i okolina"
   },
-  "hasMap": "https://www.google.com/maps/search/?api=1&query=MDetailing%2C%20Valjevska%205%2C%20Zrenjanin",
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=MDetailing%2C%20Valjevska%205%2C%20Zrenjanin&query_place_id=ChIJqSoWubDbWkcRxMaYAe62X1Y",
   "sameAs": [
     "https://www.instagram.com/mdetailing_zr/",
     "https://www.instagram.com/dubinskopranjezr/"
